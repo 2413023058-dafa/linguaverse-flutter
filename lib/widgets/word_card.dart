@@ -65,7 +65,7 @@ class WordCardWidget extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: badgeColor.withOpacity(0.12),
                           borderRadius: BorderRadius.circular(8),
-                          border: Border.Border.all(color: badgeColor.withOpacity(0.3)),
+                          border: Border.all(color: badgeColor.withOpacity(0.3)),
                         ),
                         child: Text(
                           word.category,
