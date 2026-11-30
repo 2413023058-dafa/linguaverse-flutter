@@ -52,7 +52,7 @@ class LinguaverseApp extends StatelessWidget {
             color: colorScheme.onSurface,
           ),
         ),
-        cardTheme: CardTheme(
+        cardTheme: CardThemeData(
           elevation: 1,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),

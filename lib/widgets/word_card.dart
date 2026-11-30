@@ -25,7 +25,7 @@ class WordCardWidget extends StatelessWidget {
       case 'Sains':
         return Colors.teal.shade600;
       case 'Medis':
-        return Colors.rose.shade600;
+        return Colors.red.shade600;
       case 'Teknologi':
         return Colors.indigo.shade600;
       default:
