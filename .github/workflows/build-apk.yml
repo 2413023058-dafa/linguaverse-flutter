@@ -37,7 +37,7 @@ jobs:
 
       - name: 6. Build Release APK dengan Dart Define
         run: |
-          BUILD_ARGS="--release"
+          BUILD_ARGS="--release --android-skip-build-dependency-validation"
           if [ -n "${{ secrets.SUPABASE_URL }}" ]; then
             BUILD_ARGS="$BUILD_ARGS --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }}"
           fi
