@@ -116,7 +116,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                     const Icon(Icons.error_outline, size: 48, color: Colors.red),
                     const SizedBox(height: 12),
                     Text(
-                      'Gagal memuat favorit:\n${snapshot.error}',
+                      'Gagal memuat favorit:\n${snapshot.error.toString().replaceFirst("Exception: ", "")}',
                       textAlign: TextAlign.center,
                       style: theme.textTheme.bodyMedium,
                     ),

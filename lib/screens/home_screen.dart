@@ -266,7 +266,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           const SizedBox(height: 6),
                           Text(
-                            'Pastikan kredensial SUPABASE_URL dan SUPABASE_ANON_KEY telah diatur via --dart-define.\n\nError: ${snapshot.error}',
+                            'Pastikan kredensial SUPABASE_URL dan SUPABASE_ANON_KEY telah diatur via --dart-define.\n\nDetail: ${snapshot.error.toString().replaceFirst("Exception: ", "")}',
                             textAlign: TextAlign.center,
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: theme.colorScheme.onSurfaceVariant,

@@ -7,11 +7,22 @@ import 'screens/home_screen.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Inisialisasi Supabase menggunakan kredensial dari --dart-define
-  await Supabase.initialize(
-    url: SupabaseConfig.url,
-    anonKey: SupabaseConfig.anonKey,
-  );
+  // Inisialisasi Supabase hanya jika kredensial --dart-define sudah dikonfigurasi
+  // agar aplikasi tidak crash saat startup ketika kredensial belum disetel.
+  if (SupabaseConfig.isConfigured) {
+    try {
+      await Supabase.initialize(
+        url: SupabaseConfig.url.trim(),
+        anonKey: SupabaseConfig.anonKey.trim(),
+      );
+    } catch (e) {
+      debugPrint('Gagal inisialisasi Supabase: $e');
+    }
+  } else {
+    debugPrint(
+      'Peringatan Konfigurasi Supabase: ${SupabaseConfig.configurationError}',
+    );
+  }
 
   runApp(const LinguaverseApp());
 }
